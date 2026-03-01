@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline Learn · Main Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .app-container {
+            max-width: 1300px;
+            width: 100%;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 40px rgba(0,10,30,0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 90vh;
+            border: 1px solid #e9eef2;
+        }
+
+        .app-header {
+            background: #1e2b3c;
+            color: white;
+            padding: 1.2rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 3px solid #5b8cbe;
+        }
+
+        .logo-icon {
+            background: #5b8cbe;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .header-title h1 {
+            font-weight: 500;
+            font-size: 1.6rem;
+            letter-spacing: 0.5px;
+        }
+
+        .header-title small {
+            font-size: 0.85rem;
+            color: #b0c7de;
+            display: block;
+            margin-top: 4px;
+        }
+
+        .main-layout {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            background: #f9fcff;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: #f0f4fa;
+            padding: 1.5rem 1rem;
+            border-right: 1px solid #dbe2ea;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .nav-section p {
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+            color: #4e6580;
+            margin-bottom: 1rem;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .nav-links li {
+            padding: 0.7rem 1rem;
+            border-radius: 14px;
+            font-weight: 500;
+            color: #1f2b39;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            background: white;
+            border: 1px solid transparent;
+            transition: all 0.1s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .nav-links li.active {
+            background: #e1eaf3;
+            border-color: #b5cee8;
+            color: #0f3b5e;
+            font-weight: 600;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .storage-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.2rem;
+            box-shadow: 0 6px 12px rgba(0,20,40,0.04);
+            border: 1px solid #d9e2ef;
+        }
+
+        .content-area {
+            flex: 1;
+            padding: 1.8rem 2rem;
+            overflow-y: auto;
+            background: #ffffff;
+        }
+
+        .welcome-block {
+            margin-bottom: 2rem;
+        }
+
+        .welcome-block h2 {
+            font-weight: 500;
+            color: #122231;
+            font-size: 1.8rem;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.2rem;
+            margin: 1.5rem 0 2rem;
+        }
+
+        .course-card {
+            background: #f9fcff;
+            border: 1px solid #e2ecf9;
+            border-radius: 24px;
+            padding: 1.3rem;
+            transition: 0.1s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+            cursor: pointer;
+        }
+
+        .course-card:hover {
+            border-color: #aac2df;
+            background: #f6faff;
+            transform: translateY(-2px);
+        }
+
+        .course-card a {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .card-icon {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-tag {
+            background: #e0ebf9;
+            border-radius: 40px;
+            padding: 0.2rem 1rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #245e8f;
+            display: inline-block;
+            margin-top: 0.4rem;
+        }
+
+        .offline-icon {
+            display: inline-block;
+            background: #deeaf5;
+            padding: 0.2rem 0.6rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo-icon">📘</div>
+            <div class="header-title">
+                <h1>Offline Learning Hub</h1>
+                <small>6 interconnected pages · fully offline · localStorage notes</small>
+            </div>
+        </header>
+
+        <div class="main-layout">
+            <aside class="sidebar">
+                <div class="nav-section">
+                    <p>📚 ALL PAGES</p>
+                    <ul class="nav-links">
+                        <li class="active"><a href="index.html"><span>🏠</span> Home Dashboard</a></li>
+                        <li><a href="math.html"><span>🧮</span> Mathematics</a></li>
+                        <li><a href="physics.html"><span>⚛️</span> Physics</a></li>
+                        <li><a href="Biology.html"><span>🐍</span> Biology</a></li>
+                        <li><a href="Chemistry.html"><span>🧪</span> Chemistry</a></li>
+                        <li><a href="English.html"><span>🕸️</span> English</a></li>
+                        <li><a href="ComputerScience.html"><span>💻</span> Computer Science</a></li>
+                    </ul>
+                </div>
+
+                <div class="storage-card">
+                    <div style="font-weight:600; margin-bottom:10px;">💾 Local Storage</div>
+                    <div style="height:8px; background:#dde5ed; border-radius:20px;">
+                        <div style="width:45%; height:100%; background:#4f7aa6; border-radius:20px;"></div>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-top:8px;">
+                        <span>used 487 MB</span>
+                        <span>total 1.2 GB</span>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="content-area">
+                <div class="welcome-block">
+                    <h2>📚 Your Learning Hub</h2>
+                    <p>6 interconnected pages with offline notes · click any card to start</p>
+                </div>
+
+                <div class="grid-cards">
+                    <div class="course-card" onclick="window.location='math.html'">
+                        <div class="card-icon">🧮</div>
+                        <h3>Mathematics</h3>
+                        <div class="progress-tag">progress 68%</div>
+                        <div class="offline-icon">📴 offline notes</div>
+                    </div>
+                    <div class="course-card" onclick="window.location='networking.html'">
+                        <div class="card-icon">🌐</div>
+                        <h3>Networking</h3>
+                        <div class="progress-tag">progress 23%</div>
+                        <div class="offline-icon">📴 offline notes</div>
+                    </div>
+                    <div class="course-card" onclick="window.location='python.html'">
+                        <div class="card-icon">🐍</div>
+                        <h3>Python</h3>
+                        <div class="progress-tag">progress 90%</div>
+                        <div class="offline-icon">📴 offline notes</div>
+                    </div>
+                    <div class="course-card" onclick="window.location='datastructures.html'">
+                        <div class="card-icon">🗄️</div>
+                        <h3>Data Structures</h3>
+                        <div class="progress-tag">progress 15%</div>
+                        <div class="offline-icon">📴 offline notes</div>
+                    </div>
+                    <div class="course-card" onclick="window.location='webdev.html'">
+                        <div class="card-icon">🕸️</div>
+                        <h3>Web Development</h3>
+                        <div class="progress-tag">progress 42%</div>
+                        <div class="offline-icon">📴 offline notes</div>
+                    </div>
+                </div>
+
+                <div style="background:#eef4fc; padding:1rem; border-radius:20px;">
+                    <h4>✨ System Status</h4>
+                    <p>✅ 6 pages connected · all notes saved locally · dark mode ready</p>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Mark active page
+        document.querySelectorAll('.nav-links li').forEach(li => {
+            if(li.querySelector('a')?.getAttribute('href') === 'index.html') {
+                li.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
